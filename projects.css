@@ -14,15 +14,18 @@
 }
 
 .game-hong {
-  font-family: 'SVN-Coder Crux', sans-serif; /* Add this line */
+  font-family: 'SVN-Coder Crux', sans-serif;
+  /* Add this line */
   font-size: 5vw;
   letter-spacing: -0.02em;
   line-height: 1.5;
   display: flex;
   align-items: center;
   justify-content: center;
-  display: none; /* JS will make this visible */
-  margin-bottom: 1.5rem; /* Add spacing */
+  display: none;
+  /* JS will make this visible */
+  margin-bottom: 1.5rem;
+  /* Add spacing */
 }
 
 #clickForMore.click-for-more {
@@ -34,7 +37,8 @@
   justify-content: center;
   font-size: 1.5rem;
   text-decoration: none;
-  margin-top: 1.5rem; /* Add spacing */
+  margin-top: 1.5rem;
+  /* Add spacing */
 }
 
 .click-for-more1 {
@@ -58,10 +62,14 @@
 }
 
 .click-for-more {
-  /* position: absolute; */ /* REMOVE */
-  /* bottom: 5%; */ /* REMOVE */
-  /* left: 50%; */ /* REMOVE */
-  /* transform: translateX(-50%); */ /* REMOVE */
+  /* position: absolute; */
+  /* REMOVE */
+  /* bottom: 5%; */
+  /* REMOVE */
+  /* left: 50%; */
+  /* REMOVE */
+  /* transform: translateX(-50%); */
+  /* REMOVE */
   cursor: pointer;
   color: #ffe100;
   font-family: "Helvetica Neue", sans-serif;
@@ -82,8 +90,10 @@
   text-align: center;
   margin-top: 1.5rem;
   /* --- KEY ADDITIONS --- */
-  max-width: 850px;  /* Prevents the paragraph from getting too wide on desktops */
-  padding: 0 1rem;   /* Ensures text doesn't touch the screen edges on mobile */
+  max-width: 850px;
+  /* Prevents the paragraph from getting too wide on desktops */
+  padding: 0 1rem;
+  /* Ensures text doesn't touch the screen edges on mobile */
 }
 
 .navigation-bar {
@@ -150,7 +160,8 @@
 .swiper-container {
   width: 100%;
   max-width: 600px;
-  height: 350px; /* Give the swiper a defined height */
+  height: 350px;
+  /* Give the swiper a defined height */
   margin: 0;
   position: relative;
 }
@@ -182,7 +193,8 @@
 
 /* Reduce the active slide scale on mobile to prevent it from being too large */
 .swiper-slide-active {
-  transform: scale(1.3) !important; /* Reduced from 1.5 */
+  transform: scale(1.3) !important;
+  /* Reduced from 1.5 */
 }
 
 
@@ -239,10 +251,11 @@
   box-sizing: border-box;
 }
 
-body, html {
+body,
+html {
   margin: 0;
   padding: 0;
-  overflow-x: hidden; 
+  overflow-x: hidden;
 }
 
 @media screen and (max-width: 1024px) {
@@ -266,7 +279,8 @@ body, html {
 
 @media screen and (max-width: 768px) {
   .content-wrapper {
-    padding-top: 6rem; /* Adjust padding for mobile */
+    padding-top: 6rem;
+    /* Adjust padding for mobile */
   }
 
   .game-hong {
@@ -276,15 +290,17 @@ body, html {
 
   .swiper-container {
     max-width: 95vw;
-    height: 300px; /* Adjust height for mobile */
+    height: 300px;
+    /* Adjust height for mobile */
   }
 
   .games-have-always {
     font-size: 1rem;
-    padding: 0 1rem; /* Add horizontal padding to prevent edge touching */
+    padding: 0 1rem;
+    /* Add horizontal padding to prevent edge touching */
     margin-top: 1rem;
   }
-  
+
   #clickForMore.click-for-more {
     margin-top: 1rem;
   }
@@ -299,7 +315,7 @@ body, html {
     display: none;
     flex-direction: column;
     position: absolute;
-    top: 3.5rem; 
+    top: 3.5rem;
     right: 1rem;
     background-color: #151515;
     padding: 1rem;
@@ -320,9 +336,10 @@ body, html {
   .game-hong {
     font-size: 7vw;
   }
-  
+
   .swiper-container {
-    height: 250px; /* Further adjust height for small screens */
+    height: 250px;
+    /* Further adjust height for small screens */
   }
 
   .games-have-always {
@@ -342,14 +359,29 @@ body, html {
 .content-wrapper {
   display: flex;
   flex-direction: column;
-  justify-content: center; /* Vertically center the content */
+  justify-content: center;
+  /* Vertically center the content */
   align-items: center;
   width: 100%;
-  min-height: 100vh; /* Use min-height to prevent empty space */
-  padding: 5rem 1rem 1rem 1rem; /* Add padding for spacing */
-  z-index: 10; /* IMPORTANT: Bring content above the background */
-  position: relative; /* Needed for z-index to work */
+  min-height: 100vh;
+  /* Use min-height to prevent empty space */
+  padding: 5rem 1rem 1rem 1rem;
+  /* Add padding for spacing */
+  z-index: 10;
+  /* IMPORTANT: Bring content above the background */
+  position: relative;
+  /* Needed for z-index to work */
 
 }
 
-
+.project-role-tag {
+  font-family: "Press Start 2P", cursive;
+  font-size: 0.75rem;
+  color: #151515;
+  background-color: #ffe100;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  letter-spacing: 0.05em;
+  display: inline-block;
+}

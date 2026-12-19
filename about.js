@@ -43,26 +43,26 @@ document.addEventListener("DOMContentLoaded", function () {
   const burgerMenu = document.getElementById("burgerMenu");
   const navLinks = document.getElementById("navLinks");
 
-  
+
   const clickSound = new Audio("sounds/mixkit-cool-interface-click-tone-2568.wav");
   clickSound.volume = 1.0;
 
   function playClickSound(event) {
-    clickSound.currentTime = 0; 
+    clickSound.currentTime = 0;
     clickSound.play().catch((error) => {
       console.error("Sound play error:", error);
     });
   }
 
   function playSoundAndNavigate(event, url) {
-    event.preventDefault(); 
-    playClickSound(event); 
+    event.preventDefault();
+    playClickSound(event);
     setTimeout(() => {
-      window.location.href = url; 
-    }, 300); 
+      window.location.href = url;
+    }, 300);
   }
 
-  
+
   const gifs = [
     "images/Static Pose.gif",
     "images/Listening.gif",
@@ -84,7 +84,7 @@ document.addEventListener("DOMContentLoaded", function () {
     arrowRight.addEventListener("click", cycleGif);
   }
 
-  
+
   if (logo) {
     function animateLogoColor() {
       const colors = [
@@ -109,11 +109,11 @@ document.addEventListener("DOMContentLoaded", function () {
     animateLogoColor();
 
     logo.addEventListener("click", function (event) {
-      playSoundAndNavigate(event, "index.html"); 
+      playSoundAndNavigate(event, "index.html");
     });
   }
 
- 
+
   const myNameIs = document.querySelector(".my-name-is");
 
   if (myNameIs) {
@@ -121,44 +121,39 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function getRandomCharacter() {
-    const chars =
-      "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
     return chars[Math.floor(Math.random() * chars.length)];
   }
 
   function shuffleTextAnimation(event) {
     const target = event.currentTarget;
-
-    if (target.dataset.animating) {
-      return;
-    }
-
+    if (target.dataset.animating) return;
     target.dataset.animating = true;
 
-    const originalText = target.innerHTML;
-    const textWithoutTags = target.textContent;
-    let shuffledText = textWithoutTags;
-
+    const originalHtml = target.innerHTML;
+    // Tách theo thẻ <br> để không bao giờ làm hỏng xuống dòng
+    const lines = originalHtml.split(/<br\s*\/?>/i);
     let shuffles = 0;
     const maxShuffles = 10;
-    const intervalDuration = 500 / maxShuffles;
 
-    let animationInterval = setInterval(() => {
+    const animationInterval = setInterval(() => {
       if (shuffles >= maxShuffles) {
         clearInterval(animationInterval);
-        target.innerHTML = originalText;
+        target.innerHTML = originalHtml;
         delete target.dataset.animating;
       } else {
-        shuffledText = textWithoutTags
-          .split("")
-          .map((char) =>
-            char === " " || char === "\n" ? char : getRandomCharacter()
+        target.innerHTML = lines
+          .map(line =>
+            line
+              .trim()
+              .split("")
+              .map(ch => (ch === " " ? " " : getRandomCharacter()))
+              .join("")
           )
-          .join("");
-        target.innerHTML = restoreLineBreaks(originalText, shuffledText);
+          .join("<br />");
         shuffles++;
       }
-    }, intervalDuration);
+    }, 50);
   }
 
   // REPLACE the old shuffleTextAnimation function with this new one
@@ -204,10 +199,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }, intervalDuration);
   }
 
-  
+
   if (burgerMenu && navLinks) {
     burgerMenu.addEventListener("click", (event) => {
-      playClickSound(event); 
+      playClickSound(event);
       navLinks.classList.toggle("show");
     });
 
@@ -216,7 +211,7 @@ document.addEventListener("DOMContentLoaded", function () {
       item.addEventListener("click", (event) => {
         const href = item.getAttribute("href");
         if (href) {
-          playSoundAndNavigate(event, href); 
+          playSoundAndNavigate(event, href);
         }
       });
     });
