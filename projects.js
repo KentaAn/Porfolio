@@ -109,19 +109,19 @@ window.addEventListener("DOMContentLoaded", () => {
       const slideContent = [
         {
           role: "COLORIST • EDITOR • VFX • MIXING AND MASTERING ENGINEER",
-          title: "BẠN ZAII (MV)",
+          title: "BẠN ZAII (VISUALIZER)",
           paragraph:
             "A playful rap music video by the two artists, DAN & NAMMVEE, capturing the awkward charm of a hopeless romantic trying too hard to impress, all wrapped in punchy visual transitions.",
           link: "https://youtu.be/EeuRCN5Yass",
-          previewImage: "images/Project 14.png",
+          previewImage: "images/ban-zaiii-preview.png",
         },
         {
           role: "COLORIST",
           title: "NAM&VAN DOCUMENTARY",
           paragraph:
             "An intimate pre-wedding documentary chronicling quiet, unscripted moments of affection, set against warm natural light and soft, film-emulated tones.",
-          link: "https://www.youtube.com/@danindaeyo",
-          previewImage: "images/Project 15.png",
+          link: "https://www.instagram.com/p/DhGgnABk301/?img_index=1",
+          previewImage: "images/pre-wedding-preview.png",
         },
         {
           role: "EDITOR • VFX • COLORIST",
@@ -129,14 +129,14 @@ window.addEventListener("DOMContentLoaded", () => {
           paragraph:
             "An offbeat comedy short film blending tactile stop-motion claymation puppets with digital CGI worlds to tell an absurd, fast-paced story.",
           link: "https://www.instagram.com/p/DdTvbuAq7h-/",
-          previewImage: "images/Project 16.png",
+          previewImage: "images/no-preview.png",
         },
         {
           role: "DIRECTOR • EDITOR • COLORIST • MIXING AND MASTERING ENGINEER",
           title: "PERSPECTIVES EP",
           paragraph:
             "A series of five interconnected music visualizers for RON's R&B EP, pairing each track's distinct emotional mood and sonic landscape with its own cohesive visual world.",
-          link: "https://www.instagram.com/p/DNlZd80STfV/?img_index=1",
+          link: "https://youtube.com/playlist?list=PL8HpqqmOnk0wRxoxaTObhkfiiihcNA4zN&si=QAhRGZmfmEYr41jK",
           previewImage: "images/ep-preview.png",
         },
         {
