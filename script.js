@@ -1,122 +1,58 @@
 window.addEventListener("DOMContentLoaded", () => {
-  const squareContainer = document.getElementById("square-container");
-  const numCols = 20;
-  const squareSize = Math.ceil(window.innerWidth / numCols);
-  const numRows = Math.ceil(window.innerHeight / squareSize);
-  const totalSquares = numCols * numRows;
+  const { playClickSound, playSoundAndNavigate, prefersReducedMotion } = window.DanPortfolio;
 
-  let squares = [];
+  const typingTrigger = document.getElementById("typingTrigger");
+  const typingImage = document.querySelector(".typing-pixelated");
+  const characterStage = document.querySelector(".character-stage");
 
-  function createSquares() {
-    for (let i = 0; i < totalSquares; i++) {
-      const square = document.createElement("div");
-      square.classList.add("square");
-      squareContainer.appendChild(square);
-      squares.push(square);
-    }
-  }
+  if (typingTrigger && typingImage && characterStage) {
+    let isLockedOpen = false;
 
-  function animateSquares() {
-    gsap.to(squares, {
-      opacity: 0,
-      duration: 0.2,
-      ease: "power2.inOut",
-      stagger: {
-        amount: 1.5,
-        from: "random",
-      },
-      onComplete: () => {
-        squareContainer.remove();
-      },
-    });
-  }
+    const setAngryTyping = (active) => {
+      typingImage.src = active
+        ? "images/Typing Pixelated 3.gif"
+        : "images/Typing Pixelated 2.gif";
+    };
 
-  createSquares();
-  animateSquares();
+    const canHover =
+      window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  
-  const clickSound = new Audio("sounds/mixkit-cool-interface-click-tone-2568.wav");
-  clickSound.volume = 1.0; 
-
-  function playClickSound(event) {
-    event.stopPropagation(); 
-    clickSound.currentTime = 0; 
-    clickSound.play().catch((error) => {
-      console.error("Sound play error:", error);
-    });
-  }
-
-  function playSoundAndNavigate(event, url) {
-    event.preventDefault(); 
-    playClickSound(event); 
-    setTimeout(() => {
-      window.location.href = url; 
-    }, 300); 
-  }
-
-  
-  var typingImage = document.querySelector(".typing-pixelated");
-  if (typingImage) {
-    typingImage.addEventListener("mouseenter", function () {
-      typingImage.src = "images/Typing Pixelated 3.gif"; 
-    });
-
-    typingImage.addEventListener("mouseleave", function () {
-      typingImage.src = "images/Typing Pixelated 2.gif"; 
-    });
-  }
-
-  var ctaButton = document.querySelector(".cta-button");
-  if (ctaButton) {
-    ctaButton.addEventListener("click", function (event) {
-      playSoundAndNavigate(event, "projects.html");
-    });
-  }
-
-  const logo = document.getElementById("logo");
-  if (logo) {
-    function animateLogoColor() {
-      const colors = [
-        "#ff0000",
-        "#00ff00",
-        "#0000ff",
-        "#ff00ff",
-        "#00ffff",
-        "#ffff00",
-      ];
-      gsap.to(logo, {
-        duration: 3,
-        repeat: -1,
-        ease: "linear",
-        onUpdate: function () {
-          const colorIndex = Math.floor(this.progress() * colors.length);
-          logo.style.color = colors[colorIndex % colors.length];
-        },
+    if (canHover) {
+      typingTrigger.addEventListener("pointerenter", () => {
+        setAngryTyping(true);
       });
-    }
 
-    animateLogoColor();
-
-    logo.addEventListener("click", playClickSound); 
-  }
-
-  const burgerMenu = document.getElementById("burgerMenu");
-  const navLinks = document.getElementById("navLinks");
-
-  if (burgerMenu && navLinks) {
-    burgerMenu.addEventListener("click", (event) => {
-      playClickSound(event); 
-      navLinks.classList.toggle("show");
-    });
-
-    const navItems = navLinks.querySelectorAll("a");
-    navItems.forEach((item) => {
-      item.addEventListener("click", (event) => {
-        const href = item.getAttribute("href");
-        if (href) {
-          playSoundAndNavigate(event, href);
+      typingTrigger.addEventListener("pointerleave", () => {
+        if (!isLockedOpen) {
+          setAngryTyping(false);
         }
       });
+    }
+
+    typingTrigger.addEventListener("click", (event) => {
+      playClickSound(event);
+      isLockedOpen = !isLockedOpen;
+      characterStage.classList.toggle("is-bubble-open", isLockedOpen);
+      typingTrigger.setAttribute("aria-expanded", String(isLockedOpen));
+      setAngryTyping(isLockedOpen);
+
+      if (!prefersReducedMotion() && typeof typingTrigger.animate === "function") {
+        typingTrigger.animate(
+          [
+            { transform: "scale(0.94)" },
+            { transform: "scale(1.03)" },
+            { transform: "scale(1)" },
+          ],
+          { duration: 240, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+        );
+      }
+    });
+  }
+
+  const ctaButton = document.getElementById("cTAButtonContainer");
+  if (ctaButton) {
+    ctaButton.addEventListener("click", (event) => {
+      playSoundAndNavigate(event, ctaButton.getAttribute("href"));
     });
   }
 });

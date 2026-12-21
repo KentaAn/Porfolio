@@ -1,48 +1,141 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="initial-scale=1, width=device-width" />
-    <title>Contact Page</title>
-    <link rel="stylesheet" href="contact.css" />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Press+Start+2P:wght@400&display=swap"
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact — Dan Portfolio</title>
+    <meta
+      name="description"
+      content="Get in touch with Dan for Video Editing, Color Grading, VFX, and Sound Design collaborations."
     />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <meta name="theme-color" content="#151515" />
+    <link rel="icon" type="image/png" href="images/Arrow 1.png" />
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="contact.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="common.js" defer></script>
     <script src="contact.js" defer></script>
   </head>
-  <body>
-    <div class="contact">
-      <div class="contact-section">
-        <div class="bg"></div>
-        <div class="arcade-title">
-          <div class="contact-title">Contact:</div>
-          <img class="arcade-box-2" alt="" src="images/Arcade Box 2.gif" />
+  <body data-title-key="meta.title.contact">
+    <a href="#main" class="skip-link" data-i18n="common.skip">Skip to content</a>
+
+    <header class="site-header">
+      <a href="index.html" class="logo" id="logo">DAN</a>
+
+      <div class="header-controls">
+        <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+          <a href="index.html" class="nav-link" data-i18n="nav.home">/Home</a>
+          <a href="about.html" class="nav-link" data-i18n="nav.about">/About</a>
+          <a href="projects.html" class="nav-link" data-i18n="nav.projects">/Projects</a>
+          <a href="contact.html" class="nav-link is-active" aria-current="page" data-i18n="nav.contact">/Contact</a>
+        </nav>
+
+        <button
+          type="button"
+          id="langToggle"
+          class="lang-toggle"
+          aria-pressed="false"
+          title="Chuyển sang tiếng Việt"
+        >
+          <span class="lang-opt is-selected" data-lang="en">EN</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-opt" data-lang="vi">VI</span>
+        </button>
+
+        <button
+          type="button"
+          id="soundToggle"
+          class="sound-toggle"
+          aria-pressed="true"
+          title="Mute interface sound effects"
+        >
+          SFX: ON
+        </button>
+
+        <button
+          type="button"
+          id="burgerMenu"
+          class="burger-menu"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          ☰
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="contact">
+      <section class="contact-section" aria-label="Contact channels">
+        <div class="arcade-stage">
+          <img
+            class="arcade-box-2"
+            alt="Retro yellow arcade cabinet"
+            src="images/Arcade Box 2.gif"
+            width="1280"
+            height="1280"
+          />
+          <h1 class="contact-title" data-i18n="contact.title">Contact:</h1>
           <div class="social-icons">
-            <a href="https://www.instagram.com/dan.better.then/" target="_blank">
-              <img class="icon" alt="Instagram" src="images/INS.png" />
+            <a
+              class="social-icon-link"
+              href="https://www.instagram.com/dan.better.then/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+            >
+              <img class="icon" alt="" src="images/INS.png" width="256" height="256" />
             </a>
-            <a href="https://www.facebook.com/danindaeyoo" target="_blank">
-              <img class="icon" alt="Facebook" src="images/FB.png" />
+            <a
+              class="social-icon-link"
+              href="https://www.facebook.com/danindaeyoo"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+            >
+              <img class="icon" alt="" src="images/FB.png" width="256" height="256" />
             </a>
-            <a href="https://www.behance.net/danindaeyo" target="_blank">
-              <img class="icon" alt="Behance" src="images/BE.png" />
+            <a
+              class="social-icon-link"
+              href="https://www.behance.net/danindaeyo"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Behance"
+            >
+              <img class="icon" alt="" src="images/BE.png" width="256" height="256" />
             </a>
           </div>
-        </div>        
-      </div>
-
-      <div class="navigation-bar">
-        <button id="burgerMenu" class="burger-menu">☰</button>
-        <div id="navLinks" class="nav-links">
-          <a href="index.html" class="home" id="homeText">/Home</a>
-          <a href="about.html" class="home" id="aboutText">/About</a>
-          <a href="projects.html" class="home" id="projectsText">/Projects</a>
         </div>
-      </div>
-      <div id="square-container"></div>
-      <div class="logo" id="logo">DAN</div>
-    </div>
+
+        <div class="contact-links-bar">
+          <a
+            class="contact-pill"
+            href="https://www.instagram.com/dan.better.then/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram
+          </a>
+          <a
+            class="contact-pill"
+            href="https://www.facebook.com/danindaeyoo"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Facebook
+          </a>
+          <a
+            class="contact-pill"
+            href="https://www.behance.net/danindaeyo"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Behance
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <div id="square-container" aria-hidden="true"></div>
   </body>
 </html>

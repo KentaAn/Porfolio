@@ -1,283 +1,199 @@
-.bg {
-  position: absolute;
+.contact {
   width: 100%;
-  top: 0;
-  right: 0;
-  left: 0;
-  background-color: #151515;
-  height: 100vh;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body, html {
-  margin: 0;
-  padding: 0;
-  overflow-x: hidden; 
-}
-
-.home {
-  width: 8.3125rem;
-  position: relative;
-  letter-spacing: -0.02em;
-  line-height: 1.5;
+  min-height: 100svh;
+  background-color: var(--bg);
+  color: var(--ink);
   display: flex;
+  flex-direction: column;
+}
+
+.contact-section {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  min-height: 100svh;
+  padding: calc(var(--header-height) + 0.5rem) 1.25rem 2rem;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 2.875rem;
-  flex-shrink: 0;
-  cursor: pointer;
-  font-family: "Press Start 2P", cursive;
-  font-size: 0.9375rem;
-  color: #ffffff;
-  text-decoration: none;
+  gap: 1.5rem;
 }
 
-.navigation-bar {
-  position: absolute;
-  top: 1.5625rem;
-  right: 5rem;
+.arcade-stage {
+  position: relative;
+  width: min(560px, 90vw, 62vh);
+  aspect-ratio: 1 / 1;
+  margin-top: -12%;
+  container-type: inline-size;
+  animation: arcade-enter 0.48s var(--ease-out) 0.1s both;
+}
+
+.arcade-box-2 {
   width: 100%;
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  justify-content: flex-end;
-  gap: 2.4375rem;
-  font-size: 0.9375rem;
-  font-family: "Press Start 2P", cursive;
-  z-index: 100;
-}
-
-.nav-links {
-  display: flex;
-  gap: 2.4375rem;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-.burger-menu {
-  display: none;
-  font-size: 2rem;
-  background: none;
-  border: none;
-  color: white;
-  cursor: pointer;
-  z-index: 101;
-  padding-right: 1.3rem;
-}
-
-.logo {
-  position: absolute;
-  top: 2rem;
-  left: 2rem;
-  font-family: "Press Start 2P", cursive;
-  font-size: 2rem;
-  color: #ffffff;
-  z-index: 101;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-  cursor: pointer;
-  transition: transform 0.3s ease, color 0.3s ease;
-}
-
-#square-container {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  display: flex;
-  flex-wrap: wrap;
-  z-index: 9999;
-  pointer-events: none;
-}
-
-.square {
-  background-color: #ffe600;
-  box-sizing: border-box;
-  width: calc(100vw / 20);
-  height: calc(100vw / 20);
-  opacity: 1;
-}
-
-.arcade-title {
-  position: absolute;
-  top: 50%; 
-  left: 50%; 
-  transform: translate(-50%, -50%);
-  width: 80%; 
-  height: fit-content;
-  display: flex;
-  flex-direction: column; 
-  align-items: center;
-  text-align: center;
-  z-index: 10;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .contact-title {
+  margin: 0;
   position: absolute;
-  font-size: 1.5vw;
-  color: #000;
-  font-family: "Press Start 2P", cursive;
+  top: 27.5%;
+  left: 50.4%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-size: 4.4cqw;
+  color: #000000;
   text-transform: uppercase;
-  margin-top: 14%; 
-  z-index: 20;
+  white-space: nowrap;
+  z-index: 10;
+  pointer-events: none;
 }
 
 .social-icons {
+  position: absolute;
+  top: 70%;
+  left: 48.8%;
+  transform: translate(-50%, -50%);
   display: flex;
-  position: relative;
-  justify-content: center; 
-  gap: 0.5vw; 
-  margin-top: -20%;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5cqw;
+  z-index: 15;
+}
+
+.social-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  transition: transform 0.18s var(--ease-out), filter 0.18s ease;
+}
+
+.social-icon-link:active {
+  transform: scale(0.92);
 }
 
 .icon {
-  width: 7rem; 
+  width: 14cqw;
+  min-width: 44px;
   height: auto;
-  cursor: pointer;
-  transition: transform 0.3s ease;
+  display: block;
 }
 
-.icon:hover {
-  transform: scale(1.1); 
+.contact-links-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  animation: arcade-pills-enter 0.44s var(--ease-out) 0.2s both;
 }
 
-
-.arcade-box-2 {
-  width: 42.25vw; 
-  height: auto;
-  object-fit: cover;
-  
+.contact-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 1.2rem;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 225, 0, 0.55);
+  background: rgba(255, 225, 0, 0.08);
+  color: var(--accent);
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  text-decoration: none;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease,
+    transform 0.14s var(--ease-out);
 }
 
-@media screen and (max-width: 1440px) {
-  .arcade-box-2 {
-    width: 50vw;
-  }
-
-  .social-icons {
-    margin-top: -24%;
-  }
-
-  .icon {
-    width: 6rem; 
-    height: auto;
-    cursor: pointer;
-    transition: transform 0.3s ease;
-  }
-
-  .contact-title {
-    margin-top: 16%;
-  }
-
-  .arcade-title {
-    margin-top: 10.5%;
+.contact-pill:active {
+  transform: translateY(1px) scale(0.98);
 }
 
-@media screen and (max-width: 1024px) {
-  .arcade-box-2 {
-    width: 80vw;
+html[lang="vi"] .contact-title {
+  top: 26.45%;
+  /* kéo lên ~11.5px để cả dấu "^" và "." của Ệ nằm gọn trong nền vàng (~6.5px mỗi bên) */
+  left: 49.95%;
+  /* bù lệch trái của dấu ":" trên SVN-Coder Crux */
+  font-size: 7.2cqw;
+}
+
+html[lang="vi"] .contact-pill {
+  font-size: 1.12rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .social-icon-link:hover {
+    transform: translateY(-5px) scale(1.12);
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
   }
 
-  .social-icons {
-    margin-top: -39%;
-  }
-
-  .icon {
-    width: 8rem; 
-    height: auto;
-    cursor: pointer;
-    transition: transform 0.3s ease;
-  }
-
-  .contact-title {
-    margin-top: 26%;
-    font-size: 3vw;
-  }
-
-  .arcade-title {
-    margin-top: 17%;
+  .contact-pill:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    transform: translateY(-2px);
   }
 }
 
-@media screen and (max-width: 768px) {
-  .navigation-bar {
-    gap: 1rem;
-    right: 1rem;
-    font-size: 0.7rem;
+@keyframes arcade-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
   }
 
-  .nav-links {
-    display: none;
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes arcade-pills-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media screen and (max-width: 520px) {
+  .arcade-stage {
+    width: min(360px, 92vw);
+    margin-top: -16%;
+  }
+
+  .contact-links-bar {
+    width: 100%;
+    max-width: 20rem;
     flex-direction: column;
-    position: absolute;
-    top: 3.5rem; 
-    right: 1rem;
-    background-color: #151515;
-    padding: 1rem;
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
   }
 
-  .nav-links.show {
-    display: flex;
-  }
-
-  .burger-menu {
-    display: block;
+  .contact-pill {
+    width: 100%;
   }
 }
 
-@media screen and (max-width: 640px) {
-  .arcade-box-2 {
-    width: 100vw;
+@media (prefers-reduced-motion: reduce) {
+
+  .arcade-stage,
+  .contact-links-bar {
+    animation: contact-fade 0.2s ease both;
   }
 
-  .social-icons {
-    margin-top: -50%;
-  }
+  @keyframes contact-fade {
+    from {
+      opacity: 0;
+    }
 
-  .icon {
-    width: 7rem; 
-    height: auto;
-    cursor: pointer;
-    transition: transform 0.3s ease;
+    to {
+      opacity: 1;
+    }
   }
-
-  .contact-title {
-    margin-top: 32%;
-    font-size: 4vw;
-  }
-
-  .arcade-title {
-    margin-top: 32.5%;
-  }
-}
-
-@media screen and (max-width: 430px) {
-  .arcade-box-2 {
-    width: 100vw;
-  }
-
-  .social-icons {
-    margin-top: -50%;
-  }
-
-  .icon {
-    width: 4.5rem; 
-    height: auto;
-    cursor: pointer;
-    transition: transform 0.3s ease;
-  }
-
-  .contact-title {
-    margin-top: 32%;
-    font-size: 4vw;
-  }
-
-  .arcade-title {
-    margin-top: 46.5%;
-  }
-}
 }

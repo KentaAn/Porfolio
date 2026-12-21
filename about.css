@@ -1,284 +1,308 @@
-.bg {
-  position: absolute;
+.about {
   width: 100%;
-  top: 0;
-  right: 0;
-  left: 0;
-  background-color: #151515;
-  height: 100vh;
-}
-.about-section {
-  width: 100%;
-  position: relative;
+  min-height: 100svh;
+  background-color: var(--bg);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--header-height) + 1rem) clamp(1.25rem, 4vw, 3.5rem) 2.5rem;
 }
 
-/* The new, corrected rule */
 .main-content {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
-  width: 90%;
-  max-width: 1600px; /* INCREASED from 1400px */
-  margin: 0 auto; 
-  gap: 4rem; /* INCREASED gap for more breathing room */
-  z-index: 10;
-  position: relative;
-}
-
-.text-content {
-  display: flex;
-  flex-direction: column;
-  flex-basis: 50%; /* Takes up 50% of the width */
-}
-
-/* The new, corrected rule */
-/* The new, corrected rule */
-.arrows {
-  position: absolute;
-  bottom: 35%; /* MOVED UP to align with hands */
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 10rem; /* INCREASED spacing to match the new size */
-  width: 100%; /* Ensure the container spans the full width for centering */
-  justify-content: center; /* Explicitly center the items */
-}
-
-/* REMOVE absolute positioning from the text elements */
-.about-me {
-  position: relative;
-  color: #ffe100;
-  display: flex;
-  align-items: center;
-  font-size: clamp(1.8rem, 3vw, 3rem); /* INCREASED values */
-  margin-bottom: 1.5rem; /* Increased margin */
-}
-
-/* Position arrows relative to the new .arrows container */
-/* The new, corrected rule */
-/* The new, corrected rule */
-.arrow-left-icon,
-.arrow-right-icon {
-  position: relative;
-  width: 200px; /* SIGNIFICANTLY INCREASED for impact */
-  height: auto;
-  cursor: pointer; 
-  transition: transform 0.2s ease; /* Added for a nice hover effect */
-}
-
-/* Add a subtle hover effect for better feedback */
-.arrow-left-icon:hover,
-.arrow-right-icon:hover {
-  transform: scale(1.1);
-}
-
-/* Position image within its container */
-/* The new, corrected rule */
-.static-pose-1 {
-  position: relative; 
   width: 100%;
-  max-width: 650px; /* INCREASED from 500px */
-  height: auto;
-  object-fit: contain;
+  max-width: 1280px;
+  margin: 0 auto;
+  gap: clamp(2rem, 5vw, 4.5rem);
 }
 
 .character-selection {
-  position: relative; /* Change from absolute to relative */
-  flex-basis: 50%; /* Takes up 50% of the width */
+  flex: 0 1 46%;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  /* REMOVE top, left, width, height properties */
+  gap: 0.75rem;
+  animation: about-enter 0.45s var(--ease-out) 0.08s both;
 }
 
-/* The new, corrected rule */
-.my-name-is {
-  position: relative; 
-  font-size: clamp(1.2rem, 2vw, 2rem); /* INCREASED values */
-  letter-spacing: -0.02em;
-  line-height: 150%;
-  display: block; 
-  font-family: "Helvetica Neue";
-  text-align: left;
-}
-
-.navigation-bar {
-  position: absolute;
-  top: 1.5625rem;
-  right: 5rem;
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  justify-content: flex-end;
-  gap: 2.4375rem;
-  font-size: 0.9375rem;
-  font-family: "Press Start 2P", cursive;
-  z-index: 100;
-}
-
-.home {
-  width: 8.3125rem;
+.character-stage {
   position: relative;
-  letter-spacing: -0.02em;
-  line-height: 1.5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 2.875rem;
-  flex-shrink: 0;
-  cursor: pointer;
-  font-family: "Press Start 2P", cursive;
-  font-size: 0.9375rem;
-  color: #ffffff;
-  text-decoration: none;
+  width: min(500px, 86vw);
+  aspect-ratio: 1 / 1;
 }
 
-.nav-links {
-  display: flex;
-  gap: 2.4375rem;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-.burger-menu {
-  display: none;
-  font-size: 2rem;
-  background: none;
-  border: none;
-  color: white;
-  cursor: pointer;
-  z-index: 101;
-  padding-right: 1.3rem;
-}
-
-/* The new, corrected rule */
-.about {
+.static-pose-1 {
   width: 100%;
-  position: relative; /* Use relative for normal document flow */
-  background-color: #151515;
-  min-height: 100vh; /* Use min-height to allow it to grow */
-  overflow-x: hidden; /* Prevent horizontal scroll, allow vertical */
-  display: flex; /* Use flexbox to easily center content */
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  font-size: 32px;
-  font-family: "Press Start 2P";
-  color: #ffffff;
-  text-decoration: none;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
-#square-container {
+
+.arrow-btn {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  display: flex;
-  flex-wrap: wrap;
-  z-index: 9999;
+  top: 57%;
+  width: 20%;
+  height: 20%;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 10px;
+  transition: transform 0.16s var(--ease-out), filter 0.16s ease;
+}
+
+.arrow-btn--left {
+  left: 3.5%;
+}
+
+.arrow-btn--right {
+  left: 76%;
+}
+
+.arrow-btn:active {
+  transform: scale(0.92);
+}
+
+.arrow-sprite {
+  position: absolute;
+  width: 500%;
+  height: 500%;
+  max-width: none;
   pointer-events: none;
 }
 
-.square {
-  background-color: #ffe600;
-  box-sizing: border-box;
-  width: calc(100vw / 20);
-  height: calc(100vw / 20);
-  opacity: 1;
+.arrow-sprite--left {
+  left: -17.5%;
+  top: -285%;
 }
 
-.logo {
-  position: absolute;
-  top: 2rem;
-  left: 2rem;
-  font-family: "Press Start 2P", cursive;
-  font-size: 2rem;
-  color: #ffffff;
-  z-index: 101;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-  cursor: pointer;
-  transition: transform 0.3s ease, color 0.3s ease;
+.arrow-sprite--right {
+  left: -380%;
+  top: -285%;
 }
 
-* {
-  box-sizing: border-box;
+.pose-status {
+  margin: -1.25rem 0 0;
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  background: rgba(255, 225, 0, 0.1);
+  border: 1px solid rgba(255, 225, 0, 0.35);
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
 }
 
-body, html {
+.text-content {
+  flex: 1 1 54%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.about-me {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  color: var(--accent);
+  font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+  line-height: 1.3;
+  animation: about-enter 0.42s var(--ease-out) 0.14s both;
+}
+
+.bio-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  max-width: 54ch;
+  animation: about-enter 0.44s var(--ease-out) 0.2s both;
+}
+
+.my-name-is {
   margin: 0;
-  padding: 0;
-  overflow-x: hidden; 
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: clamp(1.02rem, 1.45vw, 1.32rem);
+  letter-spacing: -0.01em;
+  line-height: 1.6;
+  color: var(--ink);
+  text-align: left;
+  padding-left: 0.75rem;
+  border-left: 3px solid transparent;
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
-@media screen and (max-width: 1105px) {
-  .arrows {
-    bottom: 25%; /* Adjust vertical position for mobile */
-    gap: 4rem;     /* Reduce gap on smaller screens */
+.my-name-is.is-scrambling {
+  border-left-color: var(--accent);
+  color: #fff6a8;
+}
+
+.about-actions {
+  margin-top: 1.75rem;
+  animation: about-enter 0.44s var(--ease-out) 0.26s both;
+}
+
+.about-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.75rem 1.25rem;
+  border-radius: 10px;
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  text-decoration: none;
+  box-shadow: 0 3px 0 #b59d00;
+  transition: background-color 0.16s ease, transform 0.14s var(--ease-out),
+    box-shadow 0.14s var(--ease-out);
+}
+
+.about-cta:active {
+  transform: translateY(2px) scale(0.98);
+  box-shadow: 0 1px 0 #b59d00;
+}
+
+.about-cta-arrow {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  line-height: 1;
+  transition: transform 0.18s var(--ease-out);
+}
+
+html[lang="vi"] .about-me {
+  font-size: clamp(2.35rem, 4.3vw, 3.85rem);
+}
+
+html[lang="vi"] .pose-status {
+  font-size: 1.08rem;
+}
+
+html[lang="vi"] .about-cta {
+  font-size: 1.15rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arrow-btn:hover {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 8px rgba(255, 225, 0, 0.55));
   }
-  .arrow-left-icon,
-  .arrow-right-icon {
-    width: 180px; /* Slightly smaller arrows for mobile */
+
+  .about-cta:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 #b59d00;
+  }
+
+  .about-cta:hover .about-cta-arrow {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes about-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
 @media screen and (max-width: 900px) {
+  .about {
+    align-items: flex-start;
+    padding-top: calc(var(--header-height) + 0.5rem);
+    padding-bottom: 2.5rem;
+  }
+
   .main-content {
-    flex-direction: column; /* Stack items vertically */
-    padding-top: 6rem; /* Add space from the top */
-    text-align: center;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .character-selection {
+    width: 100%;
+  }
+
+  .character-stage {
+    width: min(265px, 68vw);
+  }
+
+  .pose-status {
+    margin-top: -0.75rem;
+    font-size: 0.6rem;
   }
 
   .text-content {
-    align-items: center; /* Center the text container's content */
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .about-me {
+    font-size: 1.35rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .bio-copy {
+    gap: 0.7rem;
+    max-width: 100%;
   }
 
   .my-name-is {
-    text-align: center; /* Center the paragraph text */
+    font-size: 0.94rem;
+    line-height: 1.5;
+    padding-left: 0;
+    border-left: none;
   }
 
-  /* Your existing burger menu styles */
-  .navigation-bar {
-    gap: 1rem;
-    right: 1rem;
-    font-size: 0.7rem;
+  .about-actions {
+    width: 100%;
+    margin-top: 1.25rem;
   }
-  .nav-links {
-    display: none;
-    flex-direction: column;
-    position: absolute;
-    top: 3.5rem;
-    right: 1rem;
-    background-color: #151515;
-    padding: 1rem;
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+
+  .about-cta {
+    width: 100%;
+    justify-content: center;
   }
-  .nav-links.show {
-    display: flex;
+
+  html[lang="vi"] .about-me {
+    font-size: 2.1rem;
   }
-  .burger-menu {
-    display: block;
+
+  html[lang="vi"] .pose-status {
+    font-size: 0.95rem;
   }
-   .arrows {
-    bottom: 25%; /* Adjust vertical position for mobile */
-    gap: 15rem;     /* Reduce gap on smaller screens */
-  }
-  .arrow-left-icon,
-  .arrow-right-icon {
-    width: 180px; /* Slightly smaller arrows for mobile */
+
+  html[lang="vi"] .about-cta {
+    font-size: 1.1rem;
   }
 }
 
-@media screen and (max-width: 640px) {
-  .arrows {
-    bottom: 25%; /* Adjust vertical position for mobile */
-    gap: 13rem;     /* Reduce gap on smaller screens */
-  }
-  .arrow-left-icon,
-  .arrow-right-icon {
-    width: 70px; /* Slightly smaller arrows for mobile */
+@media (prefers-reduced-motion: reduce) {
+  .character-selection,
+  .about-me,
+  .bio-copy,
+  .about-actions {
+    animation: about-fade 0.2s ease both;
   }
 
+  @keyframes about-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
 }
-

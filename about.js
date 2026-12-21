@@ -1,219 +1,174 @@
 window.addEventListener("DOMContentLoaded", () => {
-  const squareContainer = document.getElementById("square-container");
-  const numCols = 20;
-  const squareSize = Math.ceil(window.innerWidth / numCols);
-  const numRows = Math.ceil(window.innerHeight / squareSize);
-  const totalSquares = numCols * numRows;
+  const { playClickSound, playHoverSound, playSoundAndNavigate, prefersReducedMotion, getLang } =
+    window.DanPortfolio;
 
-  let squares = [];
-
-  function createSquares() {
-    for (let i = 0; i < totalSquares; i++) {
-      const square = document.createElement("div");
-      square.classList.add("square");
-      squareContainer.appendChild(square);
-      squares.push(square);
-    }
-  }
-
-  function animateSquares() {
-    gsap.to(squares, {
-      opacity: 0,
-      duration: 0.2,
-      ease: "power2.inOut",
-      stagger: {
-        amount: 1.5,
-        from: "random",
-      },
-      onComplete: () => {
-        squareContainer.remove();
-      },
-    });
-  }
-
-  createSquares();
-  animateSquares();
-});
-
-document.addEventListener("DOMContentLoaded", function () {
   const staticPose = document.getElementById("staticPose");
+  const poseStatus = document.getElementById("poseStatus");
   const arrowLeft = document.getElementById("arrowLeft");
   const arrowRight = document.getElementById("arrowRight");
-  const logo = document.getElementById("logo");
-  const burgerMenu = document.getElementById("burgerMenu");
-  const navLinks = document.getElementById("navLinks");
 
-
-  const clickSound = new Audio("sounds/mixkit-cool-interface-click-tone-2568.wav");
-  clickSound.volume = 1.0;
-
-  function playClickSound(event) {
-    clickSound.currentTime = 0;
-    clickSound.play().catch((error) => {
-      console.error("Sound play error:", error);
-    });
-  }
-
-  function playSoundAndNavigate(event, url) {
-    event.preventDefault();
-    playClickSound(event);
-    setTimeout(() => {
-      window.location.href = url;
-    }, 300);
-  }
-
-
-  const gifs = [
-    "images/Static Pose.gif",
-    "images/Listening.gif",
-    "images/Interacting.gif",
+  const poses = [
+    {
+      src: "images/Static Pose.gif",
+      label: { en: "POSE 1/3 • IDLE", vi: "TƯ THẾ 1/3 • ĐỨNG YÊN" },
+      alt: {
+        en: "Pixel character pose: Static Idle",
+        vi: "Nhân vật pixel: Tư thế đứng yên",
+      },
+    },
+    {
+      src: "images/Listening.gif",
+      label: { en: "POSE 2/3 • LISTENING", vi: "TƯ THẾ 2/3 • NGHE NHẠC" },
+      alt: {
+        en: "Pixel character pose: Listening with headphones",
+        vi: "Nhân vật pixel: Đang đeo tai nghe",
+      },
+    },
+    {
+      src: "images/Interacting.gif",
+      label: { en: "POSE 3/3 • INTERACTING", vi: "TƯ THẾ 3/3 • TƯƠNG TÁC" },
+      alt: {
+        en: "Pixel character pose: Interacting",
+        vi: "Nhân vật pixel: Đang tương tác",
+      },
+    },
   ];
   let currentGifIndex = 0;
 
-  function cycleGif(event) {
-    playClickSound(event);
-    currentGifIndex = (currentGifIndex + 1) % gifs.length;
-    staticPose.src = gifs[currentGifIndex];
+  function renderPoseText() {
+    const lang = getLang();
+    const current = poses[currentGifIndex];
+    if (staticPose) staticPose.alt = current.alt[lang];
+    if (poseStatus) poseStatus.textContent = current.label[lang];
+  }
+
+  function showPose(nextIndex, direction, event) {
+    if (event) playClickSound(event);
+    currentGifIndex = (nextIndex + poses.length) % poses.length;
+    const current = poses[currentGifIndex];
+
+    if (staticPose) {
+      staticPose.src = current.src;
+      if (!prefersReducedMotion() && typeof staticPose.animate === "function") {
+        const offsetX = direction < 0 ? -10 : 10;
+        staticPose.animate(
+          [
+            { opacity: 0.72, transform: `translateX(${offsetX}px) scale(0.95)` },
+            { opacity: 1, transform: "translateX(0) scale(1)" },
+          ],
+          { duration: 220, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+        );
+      }
+    }
+
+    renderPoseText();
+
+    if (poseStatus && !prefersReducedMotion() && typeof poseStatus.animate === "function") {
+      poseStatus.animate(
+        [{ transform: "scale(1.07)" }, { transform: "scale(1)" }],
+        { duration: 180, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+      );
+    }
   }
 
   if (arrowLeft) {
-    arrowLeft.addEventListener("click", cycleGif);
+    arrowLeft.addEventListener("click", (event) => {
+      showPose(currentGifIndex - 1, -1, event);
+    });
   }
 
   if (arrowRight) {
-    arrowRight.addEventListener("click", cycleGif);
-  }
-
-
-  if (logo) {
-    function animateLogoColor() {
-      const colors = [
-        "#ff0000",
-        "#00ff00",
-        "#0000ff",
-        "#ff00ff",
-        "#00ffff",
-        "#ffff00",
-      ];
-      gsap.to(logo, {
-        duration: 3,
-        repeat: -1,
-        ease: "linear",
-        onUpdate: function () {
-          const colorIndex = Math.floor(this.progress() * colors.length);
-          logo.style.color = colors[colorIndex % colors.length];
-        },
-      });
-    }
-
-    animateLogoColor();
-
-    logo.addEventListener("click", function (event) {
-      playSoundAndNavigate(event, "index.html");
+    arrowRight.addEventListener("click", (event) => {
+      showPose(currentGifIndex + 1, 1, event);
     });
   }
 
+  renderPoseText();
 
-  const myNameIs = document.querySelector(".my-name-is");
+  // Hover cipher-decode scramble per bio paragraph (syncs with live language switches)
+  const paragraphs = Array.from(document.querySelectorAll(".my-name-is"));
+  const canHover =
+    window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  if (myNameIs) {
-    myNameIs.addEventListener("mouseenter", shuffleTextAnimation);
-  }
+  const activeCleanups = [];
 
-  function getRandomCharacter() {
-    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-    return chars[Math.floor(Math.random() * chars.length)];
-  }
+  if (paragraphs.length > 0) {
+    const scrambleGlyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#$%&*";
+    const randomGlyph = () =>
+      scrambleGlyphs[Math.floor(Math.random() * scrambleGlyphs.length)];
 
-  function shuffleTextAnimation(event) {
-    const target = event.currentTarget;
-    if (target.dataset.animating) return;
-    target.dataset.animating = true;
+    paragraphs.forEach((paragraph) => {
+      let activeTimer = null;
 
-    const originalHtml = target.innerHTML;
-    // Tách theo thẻ <br> để không bao giờ làm hỏng xuống dòng
-    const lines = originalHtml.split(/<br\s*\/?>/i);
-    let shuffles = 0;
-    const maxShuffles = 10;
+      const getSourceText = () => paragraph.dataset.cleanText || paragraph.textContent.replace(/\s+/g, " ").trim();
 
-    const animationInterval = setInterval(() => {
-      if (shuffles >= maxShuffles) {
-        clearInterval(animationInterval);
-        target.innerHTML = originalHtml;
-        delete target.dataset.animating;
-      } else {
-        target.innerHTML = lines
-          .map(line =>
-            line
-              .trim()
-              .split("")
-              .map(ch => (ch === " " ? " " : getRandomCharacter()))
-              .join("")
-          )
-          .join("<br />");
-        shuffles++;
-      }
-    }, 50);
-  }
-
-  // REPLACE the old shuffleTextAnimation function with this new one
-  function shuffleTextAnimation(event) {
-    const target = event.currentTarget;
-
-    if (target.dataset.animating) {
-      return; // Exit if animation is already running
-    }
-
-    target.dataset.animating = true;
-
-    const originalText = target.innerHTML; // Keep the original HTML with <br> tags
-    let shuffles = 0;
-    const maxShuffles = 10;
-    const intervalDuration = 500 / maxShuffles;
-
-    let animationInterval = setInterval(() => {
-      if (shuffles >= maxShuffles) {
-        clearInterval(animationInterval);
-        target.innerHTML = originalText; // Restore the original text when done
-        delete target.dataset.animating;
-      } else {
-        // This new logic correctly preserves <br> tags and spaces
-        const shuffledHtml = originalText
-          .split('')
-          .map((char) => {
-            if (char === '<' || char === 'b' || char === 'r' || char === '>') {
-              // A simple way to ignore the <br> tags
-              return char;
-            }
-            if (char === ' ') {
-              return ' '; // Keep spaces
-            }
-            return getRandomCharacter(); // Scramble other characters
-          })
-          .join('');
-
-        // A quick cleanup to fix any scrambled <br> tags
-        target.innerHTML = shuffledHtml.replace(/<br>/g, '<br>');
-        shuffles++;
-      }
-    }, intervalDuration);
-  }
-
-
-  if (burgerMenu && navLinks) {
-    burgerMenu.addEventListener("click", (event) => {
-      playClickSound(event);
-      navLinks.classList.toggle("show");
-    });
-
-    const navItems = navLinks.querySelectorAll("a");
-    navItems.forEach((item) => {
-      item.addEventListener("click", (event) => {
-        const href = item.getAttribute("href");
-        if (href) {
-          playSoundAndNavigate(event, href);
+      const stopAndRestore = () => {
+        if (activeTimer) {
+          clearInterval(activeTimer);
+          activeTimer = null;
         }
+        paragraph.textContent = getSourceText();
+        paragraph.classList.remove("is-scrambling");
+      };
+
+      activeCleanups.push(() => {
+        if (activeTimer) {
+          clearInterval(activeTimer);
+          activeTimer = null;
+        }
+        paragraph.classList.remove("is-scrambling");
+        paragraph.dataset.cleanText = paragraph.textContent.replace(/\s+/g, " ").trim();
       });
+
+      paragraph.dataset.cleanText = paragraph.textContent.replace(/\s+/g, " ").trim();
+
+      const startScramble = () => {
+        if (activeTimer) return;
+        const originalText = getSourceText();
+        playHoverSound();
+        paragraph.classList.add("is-scrambling");
+
+        let step = 0;
+        const maxSteps = 12;
+
+        activeTimer = setInterval(() => {
+          if (step >= maxSteps) {
+            stopAndRestore();
+            return;
+          }
+
+          const revealCount = Math.floor((step / maxSteps) * originalText.length);
+          let nextText = "";
+          for (let i = 0; i < originalText.length; i++) {
+            const ch = originalText[i];
+            if (i < revealCount || /\s/.test(ch)) {
+              nextText += ch;
+            } else {
+              nextText += randomGlyph();
+            }
+          }
+          paragraph.textContent = nextText;
+          step += 1;
+        }, 42);
+      };
+
+      if (canHover) {
+        paragraph.addEventListener("pointerenter", startScramble);
+      } else {
+        paragraph.addEventListener("click", startScramble);
+      }
+    });
+  }
+
+  window.addEventListener("dan:langchange", () => {
+    renderPoseText();
+    activeCleanups.forEach((fn) => fn());
+  });
+
+  const aboutProjectsLink = document.getElementById("aboutProjectsLink");
+  if (aboutProjectsLink) {
+    aboutProjectsLink.addEventListener("click", (event) => {
+      playSoundAndNavigate(event, aboutProjectsLink.getAttribute("href"));
     });
   }
 });

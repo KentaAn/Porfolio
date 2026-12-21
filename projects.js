@@ -1,81 +1,170 @@
 window.addEventListener("DOMContentLoaded", () => {
-  const squareContainer = document.getElementById("square-container");
-  const numCols = 20;
-  const squareSize = Math.ceil(window.innerWidth / numCols);
-  const numRows = Math.ceil(window.innerHeight / squareSize);
-  const totalSquares = numCols * numRows;
+  const { playClickSound, playSoundAndOpenNewTab, prefersReducedMotion, getLang } =
+    window.DanPortfolio;
 
-  let squares = [];
+  const slideContent = [
+    {
+      role: {
+        en: "COLORIST • EDITOR • VFX • MIXING ENGINEER",
+        vi: "CHỈNH MÀU • DỰNG PHIM • VFX • MIXING ENGINEER",
+      },
+      title: {
+        en: "BẠN ZAII (VISUALIZER)",
+        vi: "BẠN ZAII (VISUALIZER)",
+      },
+      paragraph: {
+        en: "A playful rap music video by the two artists, DAN & NAMMVEE, capturing the awkward charm of a hopeless romantic trying too hard to impress, all wrapped in punchy visual transitions.",
+        vi: "MV rap hài hước của bộ đôi DAN & NAMMVEE, ghi lại nét duyên ngây ngô của một chàng trai si tình cố gắng ghi điểm, được kết nối bằng những cú chuyển cảnh giàu năng lượng.",
+      },
+      link: "https://youtu.be/EeuRCN5Yass",
+      previewImage: "images/ban-zaiii-preview.png",
+    },
+    {
+      role: {
+        en: "COLORIST",
+        vi: "CHỈNH MÀU",
+      },
+      title: {
+        en: "NAM&VAN DOCUMENTARY",
+        vi: "PHIM TÀI LIỆU NAM&VAN",
+      },
+      paragraph: {
+        en: "An intimate pre-wedding documentary chronicling quiet, unscripted moments of affection, set against warm natural light and soft, film-emulated tones.",
+        vi: "Bộ phim tài liệu pre-wedding giàu cảm xúc, lưu giữ những khoảnh khắc tự nhiên không kịch bản dưới ánh sáng tự nhiên ấm áp và tông màu giả lập phim nhựa dịu nhẹ.",
+      },
+      link: "https://www.instagram.com/p/DhGgnABk301/?img_index=1",
+      previewImage: "images/pre-wedding-preview.png",
+    },
+    {
+      role: {
+        en: "EDITOR • VFX • COLORIST",
+        vi: "DỰNG PHIM • VFX • CHỈNH MÀU",
+      },
+      title: {
+        en: "NO! SHORT FILM",
+        vi: "PHIM NGẮN NO!",
+      },
+      paragraph: {
+        en: "An offbeat comedy short film blending tactile stop-motion claymation puppets with digital CGI worlds to tell an absurd, fast-paced story.",
+        vi: "Phim ngắn hài hước phá cách, kết hợp giữa tạo hình đất sét stop-motion thủ công và thế giới CGI kỹ thuật số để kể một câu chuyện dồn dập đầy bất ngờ.",
+      },
+      link: "https://www.instagram.com/p/DdTvbuAq7h-/",
+      previewImage: "images/no-preview.png",
+    },
+    {
+      role: {
+        en: "DIRECTOR • EDITOR • COLORIST • MIXING AND MASTERING ENGINEER",
+        vi: "ĐẠO DIỄN • DỰNG PHIM • CHỈNH MÀU • MIXING & MASTERING",
+      },
+      title: {
+        en: "PERSPECTIVES EP",
+        vi: "PERSPECTIVES EP",
+      },
+      paragraph: {
+        en: "A series of five interconnected music visualizers for RON's R&B EP, pairing each track's distinct emotional mood and sonic landscape with its own cohesive visual world.",
+        vi: "Chuỗi 5 visualizer kết nối cho EP R&B của RON, đưa cảm xúc và không gian âm thanh riêng biệt của từng ca khúc vào một thế giới thị giác thống nhất.",
+      },
+      link: "https://youtube.com/playlist?list=PL8HpqqmOnk0wRxoxaTObhkfiiihcNA4zN&si=QAhRGZmfmEYr41jK",
+      previewImage: "images/ep-preview.png",
+    },
+    {
+      role: {
+        en: "SOUND DESIGNER",
+        vi: "THIẾT KẾ ÂM THANH",
+      },
+      title: {
+        en: "FRACTURED REALITY",
+        vi: "FRACTURED REALITY",
+      },
+      paragraph: {
+        en: "A psychological short animation delving into the unsettling experience of a person trapped inside his own home as familiar spaces distort under sleep paralysis and insomnia.",
+        vi: "Phim hoạt hình ngắn tâm lý khai thác cảm giác bất an của một người mắc kẹt trong chính ngôi nhà mình khi không gian quen thuộc bị bóp méo bởi bóng đè và chứng mất ngủ.",
+      },
+      link: "https://www.instagram.com/p/DAOVZSKyAAN/",
+      previewImage: "images/fractured-reality-preview.png",
+    },
+    {
+      role: {
+        en: "VFX COMPOSITOR • EDITOR",
+        vi: "GHÉP HÌNH VFX • DỰNG PHIM",
+      },
+      title: {
+        en: "SHORT EXPERIMENTAL VIDEO",
+        vi: "VIDEO THỂ NGHIỆM NGẮN",
+      },
+      paragraph: {
+        en: "An experimental visual piece blending surreal compositing, motion tracking, and kinetic visual storytelling.",
+        vi: "Tác phẩm thị giác thể nghiệm kết hợp kỹ thuật ghép hình siêu thực, motion tracking và lối kể chuyện chuyển động giàu nhịp điệu.",
+      },
+      link: "https://www.instagram.com/p/C8kPgjkSwD6/",
+      previewImage: "images/short-vfx-preview.png",
+    },
+  ];
 
-  initializeSwiper();
+  const roleElement = document.getElementById("projectRole");
+  const titleElement = document.getElementById("projectTitle");
+  const paragraphElement = document.getElementById("projectDescription");
+  const clickForMoreLink = document.getElementById("clickForMore");
+  let hasInitialized = false;
+  let currentSlideIndex = 0;
 
-  const clickSound = new Audio(
-    "sounds/mixkit-cool-interface-click-tone-2568.wav"
-  );
-  clickSound.volume = 1.0;
-
-  function playClickSound(event) {
-    clickSound.currentTime = 0;
-    clickSound.play().catch((error) => {
-      console.error("Sound play error:", error);
-    });
+  function animateTextSwap(element, delayMs) {
+    if (!element || prefersReducedMotion() || typeof element.animate !== "function") return;
+    element.animate(
+      [
+        { opacity: 0, transform: "translateY(8px)" },
+        { opacity: 1, transform: "translateY(0)" },
+      ],
+      {
+        duration: 210,
+        delay: delayMs,
+        easing: "cubic-bezier(0.23, 1, 0.32, 1)",
+        fill: "both",
+      }
+    );
   }
 
-  function playSoundAndOpenNewTab(event, url) {
-    event.preventDefault();
-    playClickSound(event);
-    setTimeout(() => {
-      window.open(url, "_blank");
-    }, 300);
-  }
+  function updateSlideContent(realIndex, skipAnim = false) {
+    const item = slideContent[realIndex];
+    if (!item) return;
+    currentSlideIndex = realIndex;
+    const lang = getLang();
 
-  function playSoundAndNavigate(event, url) {
-    event.preventDefault();
-    playClickSound(event);
-    setTimeout(() => {
-      window.location.href = url;
-    }, 300);
-  }
-
-  function createSquares() {
-    for (let i = 0; i < totalSquares; i++) {
-      const square = document.createElement("div");
-      square.classList.add("square");
-      square.style.width = squareSize + "px";
-      square.style.height = squareSize + "px";
-      squareContainer.appendChild(square);
-      squares.push(square);
+    if (roleElement) roleElement.textContent = item.role[lang];
+    if (titleElement) titleElement.textContent = item.title[lang];
+    if (paragraphElement) paragraphElement.textContent = item.paragraph[lang];
+    if (clickForMoreLink) {
+      clickForMoreLink.href = item.link;
+      clickForMoreLink.dataset.previewImage = item.previewImage;
     }
+
+    if (hasInitialized && !skipAnim) {
+      animateTextSwap(roleElement, 0);
+      animateTextSwap(titleElement, 35);
+      animateTextSwap(paragraphElement, 70);
+    }
+    hasInitialized = true;
   }
 
-  function animateSquares() {
-    gsap.to(squares, {
-      opacity: 0,
-      duration: 0.2,
-      ease: "power2.inOut",
-      stagger: {
-        amount: 1.5,
-        from: "random",
-      },
-      onComplete: () => {
-        squareContainer.remove();
-      },
-    });
-  }
-
-  function initializeSwiper() {
-    var swiper = new Swiper(".swiper-container", {
+  let swiperInstance = null;
+  if (typeof Swiper !== "undefined") {
+    swiperInstance = new Swiper(".swiper-container", {
       effect: "coverflow",
       grabCursor: true,
       centeredSlides: true,
       loop: true,
+      slideToClickedSlide: true,
       slidesPerView: "auto",
-      spaceBetween: -70,
+      spaceBetween: -24,
       coverflowEffect: {
         rotate: 0,
         stretch: 0,
-        depth: 100,
-        modifier: 2.5,
+        depth: 110,
+        modifier: 2,
+        slideShadows: false,
+      },
+      keyboard: {
+        enabled: true,
       },
       pagination: {
         el: ".swiper-pagination",
@@ -89,182 +178,87 @@ window.addEventListener("DOMContentLoaded", () => {
         init: function () {
           updateSlideContent(this.realIndex);
         },
-        slideChangeTransitionEnd: function () {
+        slideChange: function () {
           updateSlideContent(this.realIndex);
         },
       },
     });
-
-    const nextArrow = document.querySelector(".swiper-button-next");
-    const prevArrow = document.querySelector(".swiper-button-prev");
-
-    if (nextArrow) {
-      nextArrow.addEventListener("click", playClickSound);
-    }
-    if (prevArrow) {
-      prevArrow.addEventListener("click", playClickSound);
-    }
-
-    function updateSlideContent(realIndex) {
-      const slideContent = [
-        {
-          role: "COLORIST • EDITOR • VFX • MIXING AND MASTERING ENGINEER",
-          title: "BẠN ZAII (VISUALIZER)",
-          paragraph:
-            "A playful rap music video by the two artists, DAN & NAMMVEE, capturing the awkward charm of a hopeless romantic trying too hard to impress, all wrapped in punchy visual transitions.",
-          link: "https://youtu.be/EeuRCN5Yass",
-          previewImage: "images/ban-zaiii-preview.png",
-        },
-        {
-          role: "COLORIST",
-          title: "NAM&VAN DOCUMENTARY",
-          paragraph:
-            "An intimate pre-wedding documentary chronicling quiet, unscripted moments of affection, set against warm natural light and soft, film-emulated tones.",
-          link: "https://www.instagram.com/p/DhGgnABk301/?img_index=1",
-          previewImage: "images/pre-wedding-preview.png",
-        },
-        {
-          role: "EDITOR • VFX • COLORIST",
-          title: "NO! SHORT FILM",
-          paragraph:
-            "An offbeat comedy short film blending tactile stop-motion claymation puppets with digital CGI worlds to tell an absurd, fast-paced story.",
-          link: "https://www.instagram.com/p/DdTvbuAq7h-/",
-          previewImage: "images/no-preview.png",
-        },
-        {
-          role: "DIRECTOR • EDITOR • COLORIST • MIXING AND MASTERING ENGINEER",
-          title: "PERSPECTIVES EP",
-          paragraph:
-            "A series of five interconnected music visualizers for RON's R&B EP, pairing each track's distinct emotional mood and sonic landscape with its own cohesive visual world.",
-          link: "https://youtube.com/playlist?list=PL8HpqqmOnk0wRxoxaTObhkfiiihcNA4zN&si=QAhRGZmfmEYr41jK",
-          previewImage: "images/ep-preview.png",
-        },
-        {
-          role: "SOUND DESIGNER",
-          title: "FRACTURED REALITY",
-          paragraph:
-            "A psychological short animation delving into the unsettling experience of a person trapped inside his own home as familiar spaces distort under sleep paralysis and insomnia.",
-          link: "https://www.instagram.com/p/DAOVZSKyAAN/",
-          previewImage: "images/fractured-reality-preview.png",
-        },
-        {
-          role: "VFX COMPOSITOR • EDITOR",
-          title: "SHORT EXPERIMENTAL VIDEO",
-          paragraph:
-            "An experimental visual piece blending surreal compositing, motion tracking, and kinetic visual storytelling.",
-          link: "https://www.instagram.com/p/C8kPgjkSwD6/",
-          previewImage: "images/short-vfx-preview.png",
-        },
-      ];
-
-      const roleElement = document.getElementById("projectRole");
-      const titleElement = document.querySelector(".game-hong");
-      const paragraphElement = document.querySelector(".games-have-always");
-      const clickForMoreLink = document.querySelector("#clickForMore");
-
-      if (slideContent[realIndex]) {
-        if (roleElement) roleElement.textContent = slideContent[realIndex].role;
-        titleElement.textContent = slideContent[realIndex].title;
-        paragraphElement.innerHTML = slideContent[realIndex].paragraph;
-        clickForMoreLink.href = slideContent[realIndex].link;
-        clickForMoreLink.dataset.previewImage =
-          slideContent[realIndex].previewImage;
-      }
-
-      titleElement.style.display = "flex";
-      paragraphElement.style.display = "flex";
-      clickForMoreLink.style.display = "flex";
-    }
+  } else {
+    updateSlideContent(0, true);
   }
 
-  const cursorImage = document.createElement("div");
-  cursorImage.id = "cursor-image";
-  cursorImage.style.position = "absolute";
-  cursorImage.style.display = "none";
-  cursorImage.style.pointerEvents = "none";
-  cursorImage.style.width = "250px";
-  cursorImage.style.height = "auto";
-  cursorImage.style.zIndex = "9999";
+  window.addEventListener("dan:langchange", () => {
+    updateSlideContent(currentSlideIndex, true);
+  });
 
-  const imgElement = document.createElement("img");
-  cursorImage.appendChild(imgElement);
-  document.body.appendChild(cursorImage);
+  const nextArrow = document.querySelector(".swiper-button-next");
+  const prevArrow = document.querySelector(".swiper-button-prev");
+  if (nextArrow) nextArrow.addEventListener("click", playClickSound);
+  if (prevArrow) prevArrow.addEventListener("click", playClickSound);
 
-  const clickForMoreLinks = document.querySelectorAll("#clickForMore");
-
-  clickForMoreLinks.forEach((link) => {
-    link.addEventListener("pointerenter", (e) => {
-      const hoverImage = link.dataset.previewImage;
-      if (hoverImage) {
-        imgElement.src = hoverImage;
-        cursorImage.style.display = "block";
+  // Clicking the active center slide opens the current project
+  document.querySelectorAll(".swiper-slide").forEach((slide) => {
+    slide.addEventListener("click", (event) => {
+      if (!slide.classList.contains("swiper-slide-active")) {
+        playClickSound(event);
+        return;
       }
-    });
-
-    link.addEventListener("pointermove", (e) => {
-      cursorImage.style.left = e.pageX + 10 + "px";
-      cursorImage.style.top = e.pageY - cursorImage.offsetHeight - 10 + "px";
-    });
-
-    link.addEventListener("pointerleave", () => {
-      cursorImage.style.display = "none";
-    });
-
-    link.addEventListener("click", (event) => {
-      const href = link.href;
-      playSoundAndOpenNewTab(event, href);
+      const idx = swiperInstance ? swiperInstance.realIndex : 0;
+      const item = slideContent[idx];
+      if (item && item.link) {
+        playSoundAndOpenNewTab(event, item.link);
+      }
     });
   });
 
-  createSquares();
-  animateSquares();
+  // Hover preview tooltip on fine-pointer devices only
+  const canHover =
+    window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (canHover && clickForMoreLink) {
+    const cursorImage = document.createElement("div");
+    cursorImage.id = "cursor-image";
+    const imgElement = document.createElement("img");
+    imgElement.alt = "Project preview thumbnail";
+    cursorImage.appendChild(imgElement);
+    document.body.appendChild(cursorImage);
 
-  const logo = document.getElementById("logo");
-  if (logo) {
-    function animateLogoColor() {
-      const colors = [
-        "#ff0000",
-        "#00ff00",
-        "#0000ff",
-        "#ff00ff",
-        "#00ffff",
-        "#ffff00",
-      ];
-      gsap.to(logo, {
-        duration: 3,
-        repeat: -1,
-        ease: "linear",
-        onUpdate: function () {
-          const colorIndex = Math.floor(this.progress() * colors.length);
-          logo.style.color = colors[colorIndex % colors.length];
-        },
-      });
-    }
-    animateLogoColor();
+    const positionTooltip = (e) => {
+      const tooltipW = cursorImage.offsetWidth || 260;
+      const tooltipH = cursorImage.offsetHeight || 160;
+      const x = Math.min(window.innerWidth - tooltipW - 12, e.clientX + 14);
+      const y = Math.max(12, e.clientY - tooltipH - 14);
+      cursorImage.style.left = `${x}px`;
+      cursorImage.style.top = `${y}px`;
+    };
 
-    logo.addEventListener("click", function (event) {
-      playSoundAndNavigate(event, "index.html");
+    clickForMoreLink.addEventListener("pointerenter", (e) => {
+      const hoverImage = clickForMoreLink.dataset.previewImage;
+      if (hoverImage) {
+        imgElement.src = hoverImage;
+        cursorImage.style.display = "block";
+        positionTooltip(e);
+        if (!prefersReducedMotion() && typeof cursorImage.animate === "function") {
+          cursorImage.animate(
+            [
+              { opacity: 0, transform: "scale(0.92) translateY(6px)" },
+              { opacity: 1, transform: "scale(1) translateY(0)" },
+            ],
+            { duration: 160, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+          );
+        }
+      }
+    });
+
+    clickForMoreLink.addEventListener("pointermove", positionTooltip);
+
+    clickForMoreLink.addEventListener("pointerleave", () => {
+      cursorImage.style.display = "none";
     });
   }
 
-  const burgerMenu = document.getElementById("burgerMenu");
-  const navLinks = document.getElementById("navLinks");
-
-  if (burgerMenu && navLinks) {
-    burgerMenu.addEventListener("click", (event) => {
-      playClickSound(event);
-      navLinks.classList.toggle("show");
-    });
-
-    const navItems = navLinks.querySelectorAll("a");
-    navItems.forEach((item) => {
-      item.addEventListener("click", (event) => {
-        const href = item.href;
-        playSoundAndNavigate(event, href);
-      });
+  if (clickForMoreLink) {
+    clickForMoreLink.addEventListener("click", (event) => {
+      playSoundAndOpenNewTab(event, clickForMoreLink.href);
     });
   }
 });
-
-
-

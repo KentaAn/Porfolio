@@ -1,0 +1,442 @@
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("fonts/PressStart2P-vaV7.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Helvetica Neue";
+  src: url("fonts/HelveticaNeueBold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SVN-Coder Crux";
+  src: url("fonts/SVN-Coder's Crux.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #151515;
+  --surface: #1d1d1d;
+  --surface-elevated: #262626;
+  --ink: #ffffff;
+  --ink-muted: #c8c8c8;
+  --accent: #ffe100;
+  --accent-hover: #fff066;
+  --accent-ink: #151515;
+  --border-subtle: rgba(255, 255, 255, 0.16);
+  --font-pixel: "Press Start 2P", monospace;
+  --font-body: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --font-vn: "SVN-Coder Crux", "Press Start 2P", monospace;
+  --header-height: 5.25rem;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 10000;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Shared Top Header & Navigation */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem clamp(1.25rem, 4vw, 3.5rem);
+  background: linear-gradient(to bottom, rgba(21, 21, 21, 0.94) 65%, rgba(21, 21, 21, 0));
+  pointer-events: none;
+}
+
+.site-header>* {
+  pointer-events: auto;
+}
+
+.logo {
+  font-family: var(--font-pixel);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  color: var(--accent);
+  text-decoration: none;
+  text-shadow: 3px 3px 0 rgba(255, 255, 255, 0.14);
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  transition: transform 0.16s var(--ease-out), color 0.16s ease, text-shadow 0.16s ease;
+}
+
+.logo:active {
+  transform: scale(0.95);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.4vw, 2.25rem);
+}
+
+.nav-link {
+  position: relative;
+  font-family: var(--font-pixel);
+  font-size: 0.875rem;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.25rem 0.35rem;
+  transition: color 0.16s ease, transform 0.12s var(--ease-out);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.35rem;
+  right: 0.35rem;
+  bottom: 0.45rem;
+  height: 3px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.22s var(--ease-out);
+}
+
+.nav-link.is-active {
+  color: var(--accent);
+}
+
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.nav-link:active {
+  transform: scale(0.96);
+}
+
+.sound-toggle,
+.lang-toggle {
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  color: var(--ink-muted);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  min-height: 44px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease,
+    transform 0.12s var(--ease-out);
+}
+
+.lang-toggle {
+  border-color: rgba(255, 225, 0, 0.45);
+}
+
+.lang-opt {
+  opacity: 0.5;
+  transition: opacity 0.16s ease, color 0.16s ease;
+}
+
+.lang-opt.is-selected {
+  opacity: 1;
+  color: var(--accent);
+}
+
+.lang-sep {
+  opacity: 0.35;
+}
+
+.sound-toggle:active,
+.lang-toggle:active {
+  transform: scale(0.96);
+}
+
+.sound-toggle[aria-pressed="true"] {
+  border-color: rgba(255, 225, 0, 0.45);
+  color: var(--accent);
+}
+
+/* Use Vietnamese-capable pixel & body fonts when Vietnamese is active,
+   scaled ~1.58x to visually match Press Start 2P's larger cap height */
+html[lang="vi"] {
+  --font-pixel: "SVN-Coder Crux", "Press Start 2P", monospace;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+html[lang="vi"] .logo {
+  font-family: "Press Start 2P", monospace;
+}
+
+html[lang="vi"] .skip-link {
+  font-size: 1.15rem;
+}
+
+html[lang="vi"] .nav-link,
+html[lang="vi"] .sound-toggle,
+html[lang="vi"] .lang-toggle,
+html[lang="vi"] .cta-button>[data-i18n],
+html[lang="vi"] .about-cta>[data-i18n],
+html[lang="vi"] .click-for-more1 {
+  display: inline-block;
+  transform: translateY(-0.16em);
+}
+
+html[lang="vi"] .pose-status,
+html[lang="vi"] .contact-pill {
+  padding-top: 0.35em;
+  padding-bottom: 0.65em;
+}
+
+html[lang="vi"] .project-role-tag,
+html[lang="vi"] .hero-discipline,
+html[lang="vi"] .welcome-to-my,
+html[lang="vi"] .bubble-text {
+  letter-spacing: 0.02em;
+}
+
+html[lang="vi"] .nav-link {
+  font-size: 1.35rem;
+}
+
+html[lang="vi"] .sound-toggle,
+html[lang="vi"] .lang-toggle {
+  font-size: 1rem;
+}
+
+.burger-menu {
+  display: none;
+  font-size: 1.65rem;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  color: var(--ink);
+  cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.16s ease, color 0.16s ease, transform 0.12s var(--ease-out);
+}
+
+.burger-menu:active {
+  transform: scale(0.95);
+}
+
+/* Pointer-Gated Hover Effects */
+@media (hover: hover) and (pointer: fine) {
+  .logo:hover {
+    color: var(--ink);
+    text-shadow: 3px 3px 0 var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .nav-link:hover {
+    color: var(--accent);
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .sound-toggle:hover,
+  .lang-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(255, 225, 0, 0.08);
+  }
+
+  .burger-menu:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+/* Pixel Square Page Transition Overlay */
+#square-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.square {
+  background-color: #ffe600;
+  box-sizing: border-box;
+  width: calc(100vw / 20);
+  height: calc(100vw / 20);
+  opacity: 1;
+}
+
+/* Shared Entrance Animation Utility */
+@keyframes ui-enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-enter {
+  animation: ui-enter-up 0.42s var(--ease-out) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+/* Responsive Tablet & Mobile Nav */
+@media screen and (max-width: 860px) {
+  .burger-menu {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    position: fixed;
+    top: 4.75rem;
+    right: clamp(1rem, 4vw, 2rem);
+    min-width: 210px;
+    background-color: #1c1c1c;
+    border: 2px solid var(--accent);
+    padding: 0.75rem;
+    border-radius: 12px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    z-index: 250;
+    transform-origin: top right;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px) scale(0.95);
+    transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out),
+      visibility 0.2s ease;
+  }
+
+  .nav-links.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+  }
+
+  .nav-link {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    justify-content: flex-start;
+  }
+
+  .nav-link::after {
+    left: 0.75rem;
+    right: 0.75rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .header-controls {
+    gap: 0.5rem;
+  }
+
+  .sound-toggle,
+  .lang-toggle {
+    font-size: 0.54rem;
+    padding: 0.45rem 0.5rem;
+  }
+
+  html[lang="vi"] .sound-toggle,
+  html[lang="vi"] .lang-toggle {
+    font-size: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-enter {
+    animation-name: ui-fade-only !important;
+    animation-duration: 0.2s !important;
+    animation-delay: 0ms !important;
+  }
+
+  @keyframes ui-fade-only {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+}
