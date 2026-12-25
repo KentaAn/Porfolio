@@ -208,25 +208,117 @@ html[lang="vi"] .click-for-more {
   font-size: 1.25rem;
 }
 
-/* Desktop Hover Preview Tooltip */
-#cursor-image {
+/* Desktop Hover Preview Tooltip + Secondary Mini Preview Screen */
+#cursor-image,
+#preview-screen {
   position: fixed;
   display: none;
-  width: 260px;
   pointer-events: none;
   z-index: 9998;
   border: 2px solid var(--accent);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.78);
   border-radius: 10px;
   overflow: hidden;
   background: #151515;
   transform-origin: bottom left;
 }
 
+#cursor-image {
+  width: 260px;
+}
+
 #cursor-image img {
   display: block;
   width: 100%;
   height: auto;
+}
+
+#preview-screen {
+  width: 290px;
+}
+
+.preview-screen-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.6rem;
+  background: #1c1c1c;
+  border-bottom: 1px solid rgba(255, 225, 0, 0.35);
+  font-family: var(--font-pixel);
+  font-size: 0.5rem;
+  color: var(--accent);
+}
+
+.preview-rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.preview-rec-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff3b30;
+  animation: rec-blink 1s steps(2, start) infinite;
+}
+
+.preview-screen-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0d0d0d;
+  overflow: hidden;
+}
+
+.preview-screen-stage video,
+.preview-screen-stage iframe,
+.preview-screen-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  object-fit: cover;
+}
+
+.preview-screen-stage iframe {
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.preview-reel-img {
+  animation: crt-reel-pan 7s ease-in-out infinite alternate;
+}
+
+.preview-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.28) 3px
+  );
+}
+
+@keyframes rec-blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes crt-reel-pan {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+  100% {
+    transform: scale(1.12) translate(-3%, -2%);
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {

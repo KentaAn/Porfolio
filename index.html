@@ -1,123 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dan — Post-Production &amp; Digital Media Portfolio</title>
-    <meta
-      name="description"
-      content="Portfolio of Vo Dinh Duc An (Dan) — Digital Media student at RMIT specializing in Video Editing, Color Grading, VFX, and Sound Design."
-    />
-    <meta property="og:title" content="Dan — Post-Production & Digital Media Portfolio" />
-    <meta
-      property="og:description"
-      content="Video Editing, Color Grading, VFX, and Sound Design portfolio by Dan."
-    />
-    <meta name="theme-color" content="#151515" />
-    <link rel="icon" type="image/png" href="images/Arrow 1.png" />
-    <link rel="stylesheet" href="common.css" />
-    <link rel="stylesheet" href="style.css" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
-    <script src="common.js" defer></script>
-    <script src="script.js" defer></script>
-  </head>
-  <body data-title-key="meta.title.home">
-    <a href="#main" class="skip-link" data-i18n="common.skip">Skip to content</a>
 
-    <header class="site-header">
-      <a href="index.html" class="logo" id="logo">DAN</a>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dan — Post-Production &amp; Digital Media Portfolio</title>
+  <meta name="description"
+    content="Portfolio of Vo Dinh Duc An (Dan) — Digital Media student at RMIT specializing in Video Editing, Color Grading, VFX, and Sound Design." />
+  <meta property="og:title" content="Dan — Post-Production & Digital Media Portfolio" />
+  <meta property="og:description" content="Video Editing, Color Grading, VFX, and Sound Design portfolio by Dan." />
+  <meta name="theme-color" content="#151515" />
+  <link rel="icon" type="image/png" href="images/Arrow 1.png" />
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
 
-      <div class="header-controls">
-        <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
-          <a href="index.html" class="nav-link is-active" aria-current="page" data-i18n="nav.home">/Home</a>
-          <a href="about.html" class="nav-link" data-i18n="nav.about">/About</a>
-          <a href="projects.html" class="nav-link" data-i18n="nav.projects">/Projects</a>
-          <a href="contact.html" class="nav-link" data-i18n="nav.contact">/Contact</a>
-        </nav>
+<body data-title-key="meta.title.home">
+  <a href="#main" class="skip-link" data-i18n="common.skip">Skip to content</a>
 
-        <button
-          type="button"
-          id="langToggle"
-          class="lang-toggle"
-          aria-pressed="false"
-          title="Chuyển sang tiếng Việt"
-        >
-          <span class="lang-opt is-selected" data-lang="en">EN</span>
-          <span class="lang-sep">/</span>
-          <span class="lang-opt" data-lang="vi">VI</span>
-        </button>
+  <header class="site-header">
+    <a href="index.html" class="logo" id="logo">DAN</a>
 
-        <button
-          type="button"
-          id="soundToggle"
-          class="sound-toggle"
-          aria-pressed="true"
-          title="Mute interface sound effects"
-        >
-          SFX: ON
-        </button>
+    <div class="header-controls">
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link is-active" aria-current="page" data-i18n="nav.home">/Home</a>
+        <a href="about.html" class="nav-link" data-i18n="nav.about">/About</a>
+        <a href="projects.html" class="nav-link" data-i18n="nav.projects">/Projects</a>
+        <a href="contact.html" class="nav-link" data-i18n="nav.contact">/Contact</a>
+      </nav>
 
-        <button
-          type="button"
-          id="burgerMenu"
-          class="burger-menu"
-          aria-label="Toggle navigation menu"
-          aria-expanded="false"
-          aria-controls="navLinks"
-        >
-          ☰
-        </button>
-      </div>
-    </header>
+      <button type="button" id="langToggle" class="lang-toggle" aria-pressed="false" title="Chuyển sang tiếng Việt">
+        <span class="lang-opt is-selected" data-lang="en">EN</span>
+        <span class="lang-sep">/</span>
+        <span class="lang-opt" data-lang="vi">VI</span>
+      </button>
 
-    <main id="main" class="home-page">
-      <section class="hero-section" aria-label="Hero">
-        <div class="hero-heading-group">
-          <h1 class="hero-title">
-            <span class="hero-title-top">
-              <span class="dans-word">DAN’S</span>
-              <span class="welcome-group">
-                <span class="welcome-to-my" data-i18n-html="home.welcome">Welcome to my <br />digital world</span>
-                <span class="bang" aria-hidden="true">!</span>
-              </span>
+      <button type="button" id="soundToggle" class="sound-toggle" aria-pressed="true"
+        title="Mute interface sound effects">
+        SFX: ON
+      </button>
+
+      <button type="button" id="burgerMenu" class="burger-menu" aria-label="Toggle navigation menu"
+        aria-expanded="false" aria-controls="navLinks">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="home-page">
+    <section class="hero-section" aria-label="Hero">
+      <div class="hero-heading-group">
+        <h1 class="hero-title">
+          <span class="hero-title-top">
+            <span class="dans-word">DAN’S</span>
+            <span class="welcome-group">
+              <span class="welcome-to-my" data-i18n-html="home.welcome">Welcome to my <br />digital world</span>
+              <span class="bang" aria-hidden="true">!</span>
             </span>
-            <span class="portfolio-word">PORTFOLIO</span>
-          </h1>
-          <p class="hero-discipline" data-i18n="home.discipline">
-            POST-PRODUCTION • VIDEO EDITING • COLOR GRADING • VFX • SOUND DESIGN
-          </p>
-        </div>
+          </span>
+          <span class="portfolio-word">PORTFOLIO</span>
+        </h1>
+        <p class="hero-discipline" data-i18n="home.discipline">
+          POST-PRODUCTION • VIDEO EDITING • COLOR GRADING • VFX • SOUND DESIGN
+        </p>
+      </div>
 
-        <div class="character-stage">
-          <button
-            type="button"
-            class="typing-trigger"
-            id="typingTrigger"
-            aria-label="Interact with pixel Dan character"
-            aria-expanded="false"
-          >
-            <img
-              class="typing-pixelated"
-              alt="Pixel art animation of Dan typing at a monitor"
-              src="images/Typing Pixelated 2.gif"
-              width="1280"
-              height="1280"
-            />
-          </button>
-          <div class="bubble-text" id="bubbleText" role="status" data-i18n="home.bubble">
-            Don't touch me, I'm running DL
-          </div>
+      <div class="character-stage">
+        <button type="button" class="typing-trigger" id="typingTrigger" aria-label="Interact with pixel Dan character"
+          aria-expanded="false">
+          <img class="typing-pixelated" alt="Pixel art animation of Dan typing at a monitor"
+            src="images/Typing Pixelated 2.gif" width="1280" height="1280" />
+        </button>
+        <div class="bubble-text" id="bubbleText" role="status" data-i18n="home.bubble">
+          Don't touch me, I'm running DL
         </div>
+      </div>
 
-        <div class="hero-actions">
-          <a href="projects.html" class="cta-button" id="cTAButtonContainer">
-            <span data-i18n="home.cta">Explore my works</span>
-            <span class="cta-arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
-      </section>
-    </main>
+      <div class="hero-actions">
+        <a href="projects.html" class="cta-button" id="cTAButtonContainer">
+          <span data-i18n="home.cta">Explore my works</span>
+          <span class="cta-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
 
-    <div id="square-container" aria-hidden="true"></div>
-  </body>
+  <div id="square-container" aria-hidden="true"></div>
+</body>
+
 </html>
